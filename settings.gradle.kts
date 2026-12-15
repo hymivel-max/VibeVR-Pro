@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "VibeVRPro"
+rootProject.name = "VibeVRProV2"
 include(":app")

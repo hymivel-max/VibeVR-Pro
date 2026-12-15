@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#050811">
+
+    <!-- Side-by-Side Stereo Eyes -->
+    <LinearLayout
+        android:id="@+id/stereoStage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <!-- LEFT EYE -->
+        <FrameLayout
+            android:id="@+id/leftEyeBox"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clipChildren="true">
+
+            <ImageView
+                android:id="@+id/camBgLeft"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:contentDescription="Left Camera Passthrough" />
+
+            <FrameLayout
+                android:id="@+id/screenCardLeft"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="#000000">
+
+                <WebView
+                    android:id="@+id/webLeft"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </FrameLayout>
+
+            <com.vibevr.pro.HandOverlayView
+                android:id="@+id/handOverlayLeft"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <TextView
+                android:id="@+id/hudLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="8dp"
+                android:background="#88000000"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:text="VibeVR Pro • STANDING"
+                android:textColor="#E2E8F0"
+                android:textSize="10sp" />
+        </FrameLayout>
+
+        <!-- Center Divider -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#22FFFFFF" />
+
+        <!-- RIGHT EYE -->
+        <FrameLayout
+            android:id="@+id/rightEyeBox"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clipChildren="true">
+
+            <ImageView
+                android:id="@+id/camBgRight"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:contentDescription="Right Camera Passthrough" />
+
+            <FrameLayout
+                android:id="@+id/screenCardRight"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="#000000">
+
+                <WebView
+                    android:id="@+id/webRight"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </FrameLayout>
+
+            <com.vibevr.pro.HandOverlayView
+                android:id="@+id/handOverlayRight"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <TextView
+                android:id="@+id/hudRight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="8dp"
+                android:background="#88000000"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:text="VibeVR Pro • STANDING"
+                android:textColor="#E2E8F0"
+                android:textSize="10sp" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Top Toggle Menu Button -->
+    <Button
+        android:id="@+id/btnMenuToggle"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="4dp"
+        android:background="#990F172A"
+        android:paddingHorizontal="14dp"
+        android:text="MENU"
+        android:textColor="#38BDF8"
+        android:textSize="11sp" />
+
+    <!-- Bottom Control Dock -->
+    <HorizontalScrollView
+        android:id="@+id/dockContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="8dp"
+        android:background="#DD0F172A"
+        android:padding="6dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnCamera" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginEnd="4dp" android:text="MR Cam ON" android:textSize="11sp" />
+            <Button android:id="@+id/btnHands" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginEnd="4dp" android:text="Hands ON" android:textSize="11sp" />
+            <Button android:id="@+id/btnFullscreen" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginEnd="4dp" android:text="Full HD" android:textSize="11sp" />
+            <Button android:id="@+id/btnPrevApp" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginEnd="4dp" android:text="◀ App" android:textSize="11sp" />
+            <Button android:id="@+id/btnNextApp" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginEnd="4dp" android:text="App ▶" android:textSize="11sp" />
+            <Button android:id="@+id/btnRecenter" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginEnd="4dp" android:text="Recenter" android:textSize="11sp" />
+            <Button android:id="@+id/btnPCVR" android:layout_width="wrap_content" android:layout_height="34dp" android:text="PCVR" android:textSize="11sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+</FrameLayout>
